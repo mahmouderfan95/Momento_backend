@@ -28,4 +28,9 @@ class ProductController extends Controller
         $products = $this->service->getCategoryProducts($categoryId);
         return $this->ApiSuccessResponse(ProductCollection::make($products));
     }
+    public function search(Request $request) : JsonResponse
+    {
+        $products = $this->service->searchProducts($request);
+        return $this->ApiSuccessResponse(ProductCollection::make($products));
+    }
 }
