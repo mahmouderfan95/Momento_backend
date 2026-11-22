@@ -19,7 +19,7 @@ class HomePageService
             'latest_products' => HomeProductResource::collection($this->latestProducts()),
             'offers'          => HomeProductResource::collection($this->offers()),
             'sliders'         => HomeSliderResource::collection($this->sliders()),
-//            'best_sellers'    => $this->bestSellers(),
+            'best_sellers'    => HomeProductResource::collection($this->bestSellers()),
         ];
     }
     public function categories(): Collection
@@ -55,6 +55,19 @@ class HomePageService
             ->Active()
             ->limit(self::LIMIT)
             ->orderBy('id')
+            ->get();
+    }
+    public function bestSellers(): Collection
+    {
+        return Product::query()
+            ->Active()
+            ->with(['attributeOptions.attribute'])
+            ->withSum(['orderItems as total_sold' => function ($q) {
+                $q->whereHas('order', fn ($o) => $o->revenue());
+            }], 'quantity')
+            ->having('total_sold', '>', 0)
+            ->orderByDesc('total_sold')
+            ->limit(self::LIMIT)
             ->get();
     }
 }
