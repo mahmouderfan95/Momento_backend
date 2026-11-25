@@ -11,10 +11,21 @@ use App\Services\Admin\OrderService;
 use App\Traits\ApiResponseAble;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Routing\Controllers\HasMiddleware;
+use Illuminate\Routing\Controllers\Middleware;
 
-class OrderController extends Controller
+class OrderController extends Controller implements HasMiddleware
 {
     use ApiResponseAble;
+    public static function middleware(): array
+    {
+        return [
+            new Middleware('permission:show-orders',   only: ['index', 'show']),
+//            new Middleware('permission:add-coupons', only: ['store']),
+            new Middleware('permission:update-order-status', only: ['update-status']),
+//            new Middleware('permission:delete-coupons', only: ['destroy']),
+        ];
+    }
     public function __construct(protected OrderService $service){}
     public function index(Request $request): JsonResponse
     {

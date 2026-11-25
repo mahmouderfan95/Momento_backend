@@ -11,10 +11,20 @@ use App\Services\Admin\AdminService;
 use App\Traits\ApiResponseAble;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-
-class AdminController extends Controller
+use Illuminate\Routing\Controllers\Middleware;
+use Illuminate\Routing\Controllers\HasMiddleware;
+class AdminController extends Controller implements HasMiddleware
 {
     use ApiResponseAble;
+    public static function middleware(): array
+    {
+        return [
+            new Middleware('permission:show-admins',   only: ['index', 'show']),
+            new Middleware('permission:add-admins', only: ['store']),
+            new Middleware('permission:edit-admins', only: ['update']),
+            new Middleware('permission:delete-admins', only: ['destroy']),
+        ];
+    }
     public function __construct(protected AdminService $service){}
     public function index(Request $request): JsonResponse
     {

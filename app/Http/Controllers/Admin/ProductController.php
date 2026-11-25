@@ -11,10 +11,21 @@ use App\Services\Admin\ProductService;
 use App\Traits\ApiResponseAble;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Routing\Controllers\HasMiddleware;
+use Illuminate\Routing\Controllers\Middleware;
 
-class ProductController extends Controller
+class ProductController extends Controller implements HasMiddleware
 {
     use ApiResponseAble;
+    public static function middleware(): array
+    {
+        return [
+            new Middleware('permission:show-products',   only: ['index', 'show']),
+            new Middleware('permission:add-products', only: ['store']),
+            new Middleware('permission:edit-products', only: ['update']),
+            new Middleware('permission:delete-products', only: ['destroy']),
+        ];
+    }
     public function __construct(protected ProductService $service){}
     public function index(Request $request): JsonResponse
     {

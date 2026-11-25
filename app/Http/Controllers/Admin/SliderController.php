@@ -11,10 +11,21 @@ use App\Services\Admin\SliderService;
 use App\Traits\ApiResponseAble;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Routing\Controllers\HasMiddleware;
+use Illuminate\Routing\Controllers\Middleware;
 
-class SliderController extends Controller
+class SliderController extends Controller implements HasMiddleware
 {
     use ApiResponseAble;
+    public static function middleware(): array
+    {
+        return [
+            new Middleware('permission:show-sliders',   only: ['index', 'show']),
+            new Middleware('permission:add-sliders', only: ['store']),
+            new Middleware('permission:update-sliders', only: ['update']),
+            new Middleware('permission:delete-sliders', only: ['destroy']),
+        ];
+    }
     public function __construct(protected SliderService $service){}
     public function index(Request $request): JsonResponse
     {

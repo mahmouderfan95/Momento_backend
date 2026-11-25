@@ -11,10 +11,21 @@ use App\Services\Admin\WalletProviderService;
 use App\Traits\ApiResponseAble;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Routing\Controllers\HasMiddleware;
+use Illuminate\Routing\Controllers\Middleware;
 
-class WalletProviderController extends Controller
+class WalletProviderController extends Controller implements HasMiddleware
 {
     use ApiResponseAble;
+    public static function middleware(): array
+    {
+        return [
+            new Middleware('permission:show-wallet-providers',   only: ['index', 'show']),
+            new Middleware('permission:show-wallet-provider', only: ['store']),
+            new Middleware('permission:update-wallet-provider', only: ['update']),
+            new Middleware('permission:delete-wallet-provider', only: ['destroy']),
+        ];
+    }
     public function __construct(protected WalletProviderService $service){}
     public function index(Request $request): JsonResponse
     {

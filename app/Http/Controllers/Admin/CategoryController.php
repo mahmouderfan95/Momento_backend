@@ -11,10 +11,20 @@ use App\Services\Admin\CategoryService;
 use App\Traits\ApiResponseAble;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-
-class CategoryController extends Controller
+use Illuminate\Routing\Controllers\Middleware;
+use Illuminate\Routing\Controllers\HasMiddleware;
+class CategoryController extends Controller implements HasMiddleware
 {
     use ApiResponseAble;
+    public static function middleware(): array
+    {
+        return [
+            new Middleware('permission:show-categories',   only: ['index', 'show']),
+            new Middleware('permission:add-category', only: ['store']),
+            new Middleware('permission:edit-category', only: ['update']),
+            new Middleware('permission:delete-category', only: ['destroy']),
+        ];
+    }
     public function __construct(protected CategoryService $service){}
     public function index(Request $request): JsonResponse
     {

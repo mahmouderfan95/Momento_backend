@@ -11,10 +11,21 @@ use App\Services\Admin\CityService;
 use App\Traits\ApiResponseAble;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Routing\Controllers\HasMiddleware;
+use Illuminate\Routing\Controllers\Middleware;
 
-class CityController extends Controller
+class CityController extends Controller implements HasMiddleware
 {
     use ApiResponseAble;
+    public static function middleware(): array
+    {
+        return [
+            new Middleware('permission:show-cities',   only: ['index', 'show']),
+            new Middleware('permission:add-cities', only: ['store']),
+            new Middleware('permission:update-cities', only: ['update']),
+            new Middleware('permission:delete-cities', only: ['destroy']),
+        ];
+    }
     public function __construct(protected CityService $service){}
     public function index(Request $request): JsonResponse
     {

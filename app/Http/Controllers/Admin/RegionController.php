@@ -11,10 +11,21 @@ use App\Services\Admin\RegionService;
 use App\Traits\ApiResponseAble;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Routing\Controllers\HasMiddleware;
+use Illuminate\Routing\Controllers\Middleware;
 
-class RegionController extends Controller
+class RegionController extends Controller implements HasMiddleware
 {
     use ApiResponseAble;
+    public static function middleware(): array
+    {
+        return [
+            new Middleware('permission:show-areas',   only: ['index', 'show']),
+            new Middleware('permission:add-areas', only: ['store']),
+            new Middleware('permission:update-areas', only: ['update']),
+            new Middleware('permission:delete-areas', only: ['destroy']),
+        ];
+    }
     public function __construct(protected RegionService $service){}
     public function index(Request $request): JsonResponse
     {

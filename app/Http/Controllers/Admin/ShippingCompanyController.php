@@ -11,10 +11,21 @@ use App\Services\Admin\ShippingCompanyService;
 use App\Traits\ApiResponseAble;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Routing\Controllers\HasMiddleware;
+use Illuminate\Routing\Controllers\Middleware;
 
-class ShippingCompanyController extends Controller
+class ShippingCompanyController extends Controller implements HasMiddleware
 {
     use ApiResponseAble;
+    public static function middleware(): array
+    {
+        return [
+            new Middleware('permission:show-shipping-companies',   only: ['index', 'show']),
+            new Middleware('permission:show-shipping-companies', only: ['store']),
+            new Middleware('permission:edit-shipping-companies', only: ['update']),
+            new Middleware('permission:delete-shipping-companies', only: ['destroy']),
+        ];
+    }
     public function __construct(protected ShippingCompanyService $service){}
     public function index(Request $request): JsonResponse
     {

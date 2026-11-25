@@ -36,18 +36,18 @@ class RoleAndPermissionSeeder extends Seeder
                 'name' => 'delete-category', // Translated permission name
                 'display_name' => 'حذف قسم'
             ],
-            [
-                'name' => 'admins-reports', // Translated permission name
-                'display_name' => 'تقرير المشرفين'
-            ],
-            [
-                'name' => 'products-reports', // Translated permission name
-                'display_name' => 'تقرير المنتجات'
-            ],
-            [
-                'name' => 'customers-reports', // Translated permission name
-                'display_name' => 'تقرير العملاء'
-            ],
+//            [
+//                'name' => 'admins-reports', // Translated permission name
+//                'display_name' => 'تقرير المشرفين'
+//            ],
+//            [
+//                'name' => 'products-reports', // Translated permission name
+//                'display_name' => 'تقرير المنتجات'
+//            ],
+//            [
+//                'name' => 'customers-reports', // Translated permission name
+//                'display_name' => 'تقرير العملاء'
+//            ],
             [
                 'name' => 'show-admins', // Translated permission name
                 'display_name' => 'عرض المستخدمين'
@@ -112,42 +112,42 @@ class RoleAndPermissionSeeder extends Seeder
                 'name' => 'delete-coupons',
                 'display_name' => 'حذف الكوبون'
             ],
-            [
-                'name' => 'show-customers',
-                'display_name' => 'عرض العملاء'
-            ],
-            [
-                'name' => 'add-customers',
-                'display_name' => 'اضافة عميل'
-            ],
-            [
-                'name' => 'edit-customers',
-                'display_name' => 'تعديل عميل'
-            ],
-            [
-                'name' => 'delete-customers',
-                'display_name' => 'حذف عميل'
-            ],
+//            [
+//                'name' => 'show-customers',
+//                'display_name' => 'عرض العملاء'
+//            ],
+//            [
+//                'name' => 'add-customers',
+//                'display_name' => 'اضافة عميل'
+//            ],
+//            [
+//                'name' => 'edit-customers',
+//                'display_name' => 'تعديل عميل'
+//            ],
+//            [
+//                'name' => 'delete-customers',
+//                'display_name' => 'حذف عميل'
+//            ],
             [
                 'name' => 'show-orders',
                 'display_name' => 'عرض الطلبات'
             ],
-            [
-                'name' => 'add-orders',
-                'display_name' => 'اضافة طلب'
-            ],
+//            [
+//                'name' => 'add-orders',
+//                'display_name' => 'اضافة طلب'
+//            ],
             [
                 'name' => 'show-order-details',
                 'display_name' => 'عرض تفاصيل الطلب'
             ],
             [
-                'name' => 'update-orders',
-                'display_name' => 'تعديل الطلب'
+                'name' => 'update-order-status',
+                'display_name' => 'تعديل حالة الطلب'
             ],
-            [
-                'name' => 'delete-orders',
-                'display_name' => 'حذف الطلب'
-            ],
+//            [
+//                'name' => 'delete-orders',
+//                'display_name' => 'حذف الطلب'
+//            ],
             [
                 'name' => 'show-shipping-companies',
                 'display_name' => 'عرض شركات الشحن'
@@ -165,9 +165,25 @@ class RoleAndPermissionSeeder extends Seeder
                 'display_name' => 'حذف شركة شحن'
             ],
             [
-                'name' => 'bulk-assign-shipping-companies',
-                'display_name' => 'تعيين شركات الشحن'
+                'name' => 'show-shipping-prices',
+                'display_name' => 'عرض اسعار شركات الشحن'
             ],
+            [
+                'name' => 'add-shipping-prices',
+                'display_name' => 'اضافة اسعار شركة شحن'
+            ],
+            [
+                'name' => 'edit-shipping-prices',
+                'display_name' => 'تعديل اسعار شركة شحن'
+            ],
+            [
+                'name' => 'delete-shipping-prices',
+                'display_name' => 'حذف اسعار شركة شحن'
+            ],
+//            [
+//                'name' => 'bulk-assign-shipping-companies',
+//                'display_name' => 'تعيين شركات الشحن'
+//            ],
             [
                 'name' => 'show-sliders',
                 'display_name' => 'عرض الاسلايدر'
@@ -188,22 +204,22 @@ class RoleAndPermissionSeeder extends Seeder
                 'name' => 'delete-sliders',
                 'display_name' => 'حذف الاسلايدر'
             ],
-            [
-                'name' => 'show-countries',
-                'display_name' => 'عرض الدول'
-            ],
-            [
-                'name' => 'add-countries',
-                'display_name' => 'اضافة دولة'
-            ],
-            [
-                'name' => 'update-countries',
-                'display_name' => 'تعديل الدولة'
-            ],
-            [
-                'name' => 'delete-countries',
-                'display_name' => 'حذف الدولة'
-            ],
+//            [
+//                'name' => 'show-countries',
+//                'display_name' => 'عرض الدول'
+//            ],
+//            [
+//                'name' => 'add-countries',
+//                'display_name' => 'اضافة دولة'
+//            ],
+//            [
+//                'name' => 'update-countries',
+//                'display_name' => 'تعديل الدولة'
+//            ],
+//            [
+//                'name' => 'delete-countries',
+//                'display_name' => 'حذف الدولة'
+//            ],
             [
                 'name' => 'show-cities',
                 'display_name' => 'عرض المدن'
@@ -237,69 +253,85 @@ class RoleAndPermissionSeeder extends Seeder
                 'display_name' => 'حذف المنطقة'
             ],
             [
-                'name' => 'show-wallet-numbers',
+                'name' => 'show-wallet-providers',
                 'display_name' => 'عرض المحافظ'
             ],
             [
-                'name' => 'add-wallet-numbers',
+                'name' => 'add-wallet-provider',
                 'display_name' => 'اضافة محفظة'
             ],
             [
-                'name' => 'update-wallet-numbers',
+                'name' => 'update-wallet-provider',
                 'display_name' => 'تعديل المحفظة'
             ],
             [
-                'name' => 'delete-wallet-numbers',
+                'name' => 'delete-wallet-provider',
                 'display_name' => 'حذف المحفظة'
             ],
             [
-                'name' => 'show-bundles',
-                'display_name' => 'مشاهدة العروض'
+                'name' => 'show-wallet-numbers',
+                'display_name' => 'عرض ارقام المحافظ'
             ],
             [
-                'name' => 'add-bundles',
-                'display_name' => 'اضافة عرض'
+                'name' => 'add-wallet-numbers',
+                'display_name' => 'اضافة رقم محفظة'
             ],
             [
-                'name' => 'update-bundles',
-                'display_name' => 'تعديل العرض'
+                'name' => 'update-wallet-numbers',
+                'display_name' => 'تعديل رقم المحفظة'
             ],
             [
-                'name' => 'delete-bundles',
-                'display_name' => 'حذف العرض'
+                'name' => 'delete-wallet-numbers',
+                'display_name' => 'حذف رقم المحفظة'
             ],
-            [
-                'name' => 'show-reviews',
-                'display_name' => 'مشاهدة التقييمات'
-            ],
-            [
-                'name' => 'add-reviews',
-                'display_name' => 'اضافة تقييم'
-            ],
-            [
-                'name' => 'update-reviews',
-                'display_name' => 'تعديل التقييم'
-            ],
-            [
-                'name' => 'delete-reviews',
-                'display_name' => 'حذف التقييم'
-            ],
-            [
-                'name' => 'show-results',
-                'display_name' => 'مشاهدة النتائج'
-            ],
-            [
-                'name' => 'add-results',
-                'display_name' => 'اضافة نتائج'
-            ],
-            [
-                'name' => 'update-results',
-                'display_name' => 'تعديل النتائج'
-            ],
-            [
-                'name' => 'delete-results',
-                'display_name' => 'حذف النتائج'
-            ],
+//            [
+//                'name' => 'show-bundles',
+//                'display_name' => 'مشاهدة العروض'
+//            ],
+//            [
+//                'name' => 'add-bundles',
+//                'display_name' => 'اضافة عرض'
+//            ],
+//            [
+//                'name' => 'update-bundles',
+//                'display_name' => 'تعديل العرض'
+//            ],
+//            [
+//                'name' => 'delete-bundles',
+//                'display_name' => 'حذف العرض'
+//            ],
+//            [
+//                'name' => 'show-reviews',
+//                'display_name' => 'مشاهدة التقييمات'
+//            ],
+//            [
+//                'name' => 'add-reviews',
+//                'display_name' => 'اضافة تقييم'
+//            ],
+//            [
+//                'name' => 'update-reviews',
+//                'display_name' => 'تعديل التقييم'
+//            ],
+//            [
+//                'name' => 'delete-reviews',
+//                'display_name' => 'حذف التقييم'
+//            ],
+//            [
+//                'name' => 'show-results',
+//                'display_name' => 'مشاهدة النتائج'
+//            ],
+//            [
+//                'name' => 'add-results',
+//                'display_name' => 'اضافة نتائج'
+//            ],
+//            [
+//                'name' => 'update-results',
+//                'display_name' => 'تعديل النتائج'
+//            ],
+//            [
+//                'name' => 'delete-results',
+//                'display_name' => 'حذف النتائج'
+//            ],
             [
                 'name' => 'show-roles',
                 'display_name' => 'عرض الصلاحيات'

@@ -11,10 +11,21 @@ use App\Services\Admin\ShippingPriceService;
 use App\Traits\ApiResponseAble;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Routing\Controllers\HasMiddleware;
+use Illuminate\Routing\Controllers\Middleware;
 
-class ShippingPriceController extends Controller
+class ShippingPriceController extends Controller implements HasMiddleware
 {
     use ApiResponseAble;
+    public static function middleware(): array
+    {
+        return [
+            new Middleware('permission:show-shipping-prices',   only: ['index', 'show']),
+            new Middleware('permission:add-shipping-prices', only: ['store']),
+            new Middleware('permission:edit-shipping-prices', only: ['update']),
+            new Middleware('permission:delete-shipping-prices', only: ['destroy']),
+        ];
+    }
     public function __construct(protected ShippingPriceService $service){}
     public function index(Request $request): JsonResponse
     {

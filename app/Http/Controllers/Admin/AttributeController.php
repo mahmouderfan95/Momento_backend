@@ -11,10 +11,21 @@ use App\Services\Admin\AttributeService;
 use App\Traits\ApiResponseAble;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Routing\Controllers\HasMiddleware;
+use Illuminate\Routing\Controllers\Middleware;
 
-class AttributeController extends Controller
+class AttributeController extends Controller implements HasMiddleware
 {
     use ApiResponseAble;
+    public static function middleware(): array
+    {
+        return [
+            new Middleware('permission:show-attributes',   only: ['index', 'show']),
+            new Middleware('permission:add-attributes', only: ['store']),
+            new Middleware('permission:edit-attributes', only: ['update']),
+            new Middleware('permission:delete-attributes', only: ['destroy']),
+        ];
+    }
     public function __construct(protected AttributeService $service){}
     public function index(Request $request): JsonResponse
     {
