@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources\Front\Auth;
 
+use App\Http\Resources\Admin\Roles\PermissionResource;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -20,6 +21,8 @@ class UserResource extends JsonResource
             'email' => $this->email,
             'phone' => $this->phone,
             'status' => $this->status,
+            'roles' => $this->getRoleNames(),
+            'permissions' => PermissionResource::collection($this->getAllPermissions()),
         ];
     }
 }
