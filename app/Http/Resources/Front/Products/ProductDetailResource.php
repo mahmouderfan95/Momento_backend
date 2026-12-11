@@ -31,6 +31,7 @@ class ProductDetailResource extends JsonResource
             'image' => $this->imageUrl,
             'price' => $this->price,
             'price_after_discount' => $this->price_after_discount,
+            'discount_ends_at' => $this->discount_ends_at,
             'available_quantity' => $this->available_quantity,
             'category' => CategoryResource::make($this->whenLoaded('category')),
             'rating' => [
