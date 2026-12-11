@@ -42,6 +42,9 @@ class Product extends Model
       'sku',
       'category_id',
     ];
+    protected $casts = [
+        'discount_ends_at'     => 'datetime',
+    ];
     public function category() : BelongsTo
     {
         return $this->belongsTo(Category::class,'category_id');
