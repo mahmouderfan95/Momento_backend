@@ -94,7 +94,7 @@ class ProductService
         }
 
         try {
-            $updated = DB::transaction(function () use ($product, $data, $attachments, &$uploadedMedia) {
+            $updated = DB::transaction(function () use ($product, $data,$optionIds, $attachments, &$uploadedMedia) {
                 /** @var Product $updated */
                 $updated = $this->repository->update($product, $data);
 
